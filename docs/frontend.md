@@ -17,6 +17,7 @@ through hooks, so they update live when anyone changes the family.
 | `/album/[id]`                                    | `GatheringView`                           | One gathering: photos, story, who was there.                                                                                                    |
 | `/birthdays`                                     | `BirthdaysView`                           | Coming birthdays.                                                                                                                               |
 | `/verify-email`, `/reset-password`               | (empty pages)                             | The gate shows the matching email-link screen, using the `code` in the address.                                                                 |
+| `/privacy`                                       | `PrivacyPage`                             | The privacy policy. Public: `AppShell` shows it without the sign-in gate or sidebar (Google's verification reads it signed out).                |
 | `/auth/signin`, `/auth/refresh`, `/auth/signout` | route handlers                            | Convex Auth's server side: they move the session into an httpOnly cookie. Configured in `lib/auth/serverAuth.ts`.                               |
 
 `app/layout.tsx` wraps every page in `ConvexAuthNextjsServerProvider` (the

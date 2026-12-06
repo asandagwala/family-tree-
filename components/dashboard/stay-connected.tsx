@@ -8,6 +8,7 @@ import { api } from "@/convex/_generated/api";
 import { contactLinks } from "@/lib/contact";
 import { useSampleMode } from "@/lib/sample-mode";
 import { type Family } from "@/lib/use-family";
+import { DeleteAccountButton } from "@/components/auth/delete-account";
 import { FamilyCode } from "@/components/family/family-code";
 import { FamilyDetailsEditor } from "@/components/family/family-details-editor";
 import { Portrait } from "@/components/people/portrait";
@@ -100,6 +101,8 @@ export function StayConnected({ family }: { family: Family }) {
           ))}
         </ul>
       )}
+      {/* Phones have no sidebar, so the account's delete button lives here too. */}
+      <DeleteAccountButton className="mt-5 md:hidden" />
       {editing && settings && <FamilyDetailsEditor settings={settings} onClose={() => setEditing(false)} />}
     </Card>
   );

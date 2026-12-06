@@ -2,12 +2,13 @@
 
 import { LogOut } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode } from "react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useConvexAuth, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { AuthGate } from "@/components/auth/auth-gate";
+import { DeleteAccountButton } from "@/components/auth/delete-account";
 import { ChatDrawer } from "@/components/chat/chat-drawer";
 import { useChat } from "@/components/chat/chat-context";
 import { LogoMark } from "@/components/brand/logo";
@@ -16,7 +17,12 @@ import { AskIcon } from "@/components/brand/ask-icon";
 import { ActiveAware, MobileNavLinks, SidebarNav } from "./nav";
 import { SampleBanner } from "./sample-banner";
 
+/** Pages anyone can read without signing in, shown without the app's sidebar. */
+const PUBLIC_PAGES = new Set(["/privacy"]);
+
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (PUBLIC_PAGES.has(pathname)) return <>{children}</>;
   return (
     <AuthGate>
       <Shell>{children}</Shell>
@@ -55,6 +61,17 @@ function AccountRow() {
         Sign out
       </button>
     </div>
+  );
+}
+
+function AccountFooter() {
+  return (
+    <>
+      <AccountRow />
+      <div className="px-5 pb-3">
+        <DeleteAccountButton />
+      </div>
+    </>
   );
 }
 
@@ -104,7 +121,7 @@ function Shell({ children }: { children: ReactNode }) {
               </p>
             </div>
           </div>
-          <AccountRow />
+          <AccountFooter />
         </div>
       </aside>
 

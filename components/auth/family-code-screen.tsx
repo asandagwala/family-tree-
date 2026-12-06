@@ -9,6 +9,7 @@ import { errorMessage } from "@/lib/people";
 import { useSampleMode } from "@/lib/sample-mode";
 import { btnPrimary, btnSecondary } from "@/components/ui/modal";
 import { AuthLayout, ErrorNote, Heading } from "./auth-layout";
+import { DeleteAccountButton } from "./delete-account";
 import { LabeledInput } from "@/components/ui/labeled-input";
 
 /** After signing in: join a family's tree with its code, or start a new one. */
@@ -107,6 +108,7 @@ export function FamilyCodeScreen({ name }: { name: string | null }) {
         >
           Sign out
         </button>
+        <DeleteAccountButton />
       </div>
     </AuthLayout>
   );

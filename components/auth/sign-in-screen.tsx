@@ -7,6 +7,7 @@ import {
 } from "@convex-dev/auth/methods/email-password/react";
 import { useOauth, useSignInWithGoogle } from "@convex-dev/auth/methods/google/react";
 import { useMutation } from "convex/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { api } from "@/convex/_generated/api";
@@ -202,6 +203,12 @@ export function SignInScreen() {
           </button>{" "}
           without signing in.
         </p>
+        <Link
+          href="/privacy"
+          className="block px-1 text-xs text-muted underline-offset-4 hover:text-ink hover:underline"
+        >
+          Privacy policy
+        </Link>
       </div>
     </AuthLayout>
   );

@@ -65,7 +65,7 @@ need an account.
 1. **`proxy.ts`** runs before each page: Convex Auth refreshes the session
    cookie if needed. It never redirects; pages decide what visitors see.
 2. **`app/layout.tsx`** wraps every page in the auth provider, the chat
-   provider and `AppShell`.
+   provider and `AppShell`. Public pages (`/privacy`) skip the gate below.
 3. **`AuthGate`** (`components/auth/auth-gate.tsx`) chooses what to show:
    - the email-link pages (`/verify-email`, `/reset-password`), whoever is signed in;
    - the sign-in screen for visitors, unless they are exploring the sample;

@@ -1,8 +1,8 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { vGoogleProfile } from "@convex-dev/auth/methods/google/server";
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
-import { internalMutation, internalQuery, query } from "./_generated/server";
+import { internalMutation, internalQuery, mutation, query } from "./_generated/server";
 import { vSpace, writableSpace } from "./lib/access";
 
 /**
@@ -42,6 +42,33 @@ export const me = query({
     // Greet by first name when Google gave one, otherwise by email address.
     const firstName = user?.name?.split(" ")[0];
     return { signedIn: true as const, member: !!user?.familyId, name: firstName ?? email ?? null };
+  },
+});
+
+/**
+ * Delete the signed-in account: forget its name, email address and family,
+ * unlink its email address (so email sign-in no longer finds it), and end
+ * every session on every device.
+ *
+ * The `users` row stays, emptied, because Convex Auth's Google component keeps
+ * its Google-account → user link and offers no way to remove it: signing in
+ * with the same Google account later lands in this empty row, which then
+ * looks like a brand-new account. The family's tree belongs to the family,
+ * so people and photos the person added stay.
+ */
+export const deleteAccount = mutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) throw new ConvexError("Please sign in first.");
+    await ctx.runMutation(components.authEmail.verifiedEmails.deleteUser, { userId });
+    await ctx.db.replace("users", userId, {});
+    const sessions = await ctx.runQuery(components.auth.public.listSessions, { userId });
+    await ctx.runMutation(components.auth.public.revokeSessions, {
+      sessionIds: sessions.map((s) => s.sessionId),
+    });
+    return null;
   },
 });
 
