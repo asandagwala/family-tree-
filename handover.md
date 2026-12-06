@@ -187,6 +187,10 @@ Newest first.
 
 ### 6 December 2026
 
+- New **site icon** (favicon): the logo tree on a cream tile, replacing the
+  default Next.js icon. Files: `app/icon.svg` (the drawing), plus
+  `app/favicon.ico` and `app/apple-icon.png`, which are pictures of it made
+  with Edge (headless screenshot) and Python's Pillow.
 - Updated the live address in `README.md` and `docs/operations.md`.
 - Made the website forwarding rule in `next.config.ts` simpler and better
   commented.

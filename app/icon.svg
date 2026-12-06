@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!--
+    The site's browser-tab icon (favicon): the Imvelaphi logo, an umbrella tree
+    on the horizon, in forest green on a cream tile. It is the same drawing as
+    components/brand/logo.tsx, with thicker lines so it still reads at 16 pixels,
+    and moved up a little so the tree sits in the middle of the tile.
+    Next.js finds this file by its name (app/icon.svg) and adds it to every page.
+    favicon.ico and apple-icon.png next to it are pictures of this same drawing.
+  -->
+
+  <!-- Cream tile with rounded corners, so the tree shows on light and dark tab bars. -->
+  <rect width="32" height="32" rx="7" fill="#f1e5d0" />
+
+  <g transform="translate(0 -2)" fill="none" stroke="#235347" stroke-linecap="round">
+    <!-- Crown: flat-topped foliage, much wider than tall. -->
+    <path
+      d="M2.5 15.2 C1.6 13.8 3 12.6 4.8 12.8 C5.3 11.2 7.6 10.6 9.2 11.3 C10.2 9.6 13 9.1 14.6 10 C16.2 8.5 19.4 8.8 20.6 10.4 C22.4 9.8 24.9 10.6 25.4 12.2 C27.4 12 29.6 13.2 29.2 15 C27.2 16.1 22.4 15.9 19.8 15.5 C17.2 16.1 13 16.1 10.9 15.6 C8.2 16.2 4.2 16.2 2.5 15.2 Z"
+      fill="#235347"
+      stroke="none"
+    />
+    <!-- Trunk forking into spreading limbs. -->
+    <path d="M15.8 27.5 C16 24.5 15.4 22.4 13.6 20.4 C12 18.6 10.2 17.2 7.8 15.6" stroke-width="2.4" />
+    <path
+      d="M15.8 23.6 C17.2 21.2 19.2 19.2 21.4 17.8 C23 16.8 24.4 16 26 15.4 M13.6 20.4 C14 18.4 14.8 16.8 15.6 15.6 M19.6 19.2 C19.2 17.8 18.8 16.6 18.2 15.6"
+      stroke-width="1.7"
+    />
+    <!-- The horizon. -->
+    <path d="M5 27.6 H27" stroke-width="1.4" />
+  </g>
+</svg>
