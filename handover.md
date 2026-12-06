@@ -6,7 +6,7 @@ put online, and what has been done so far. Whoever picks the project up next
 change something: add a line to [Work log](#work-log), and fix any section that
 is no longer true.
 
-_Last updated: 6 December 2026_
+_Last updated: 7 December 2026_
 
 ---
 
@@ -184,6 +184,13 @@ These rules are also in `AGENTS.md`.
 ## Work log
 
 Newest first.
+
+### 7 December 2026
+
+- Explained the database for beginners in `docs/backend.md` ("How the
+  tables connect"): a diagram GitHub draws from Mermaid, and the four
+  ideas behind it (familyId, relationships as rows, photos in file storage,
+  indexes). Added the same explanation to the learning notes.
 
 ### 6 December 2026
 

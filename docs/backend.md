@@ -19,6 +19,53 @@ top-level file is one area of the API; the website calls a function as
 
 ## Data model (`convex/schema.ts`)
 
+All of the app's data lives in 9 tables. Each table is like a spreadsheet: one
+row per record, one column per field. Convex adds two columns to every row by
+itself: `_id` (the row's unique ID) and `_creationTime` (when it was made).
+
+### How the tables connect
+
+Tables don't contain each other; they **point** at each other by storing
+another row's `_id`. Each arrow below means "this table stores the `_id` of a
+row in that table", labelled with the field that holds it.
+
+```mermaid
+flowchart LR
+    users -- familyId --> families
+    people -- familyId --> families
+    gatherings -- familyId --> families
+    gatherings -- peopleIds --> people
+    parentLinks -- "parentId, childId" --> people
+    partnerships -- "personA, personB" --> people
+    photos -- personId --> people
+    gatheringPhotos -- gatheringId --> gatherings
+    photos -- storageId --> storage[(File storage)]
+    gatheringPhotos -- storageId --> storage
+    people -- photoId --> storage
+    gatherings -- coverId --> storage
+```
+
+Four ideas explain the whole design:
+
+1. **`familyId` keeps families apart.** People, gatherings and accounts each
+   store the `_id` of their family. Every backend function checks it before
+   reading or changing anything (see [security.md](security.md)). The made-up
+   sample family has `sample: true` instead of a `familyId`.
+2. **Relationships are rows of their own.** A person has no "parents" or
+   "children" field. If Thandi is Sipho's mother, there is one `parentLinks`
+   row with `parentId` = Thandi's `_id` and `childId` = Sipho's. Couples are
+   one `partnerships` row each. Grandparents, cousins and in-laws are never
+   stored: the app works them out by following these links. This way a person
+   can have any number of children or partners without changing their own row.
+3. **Photos are stored as tickets.** The image file goes into Convex's file
+   storage, and the table keeps only its `storageId`, which is used to fetch
+   it. The tables stay small and fast.
+4. **Indexes make lookups fast.** An index such as `by_familyId` lets the
+   backend jump straight to one family's people instead of reading every
+   person in the app, the way a book's index takes you straight to a page.
+
+### The tables
+
 | Table             | One row per                                                                                          | Key fields                                                                                                                                                                                       | Indexes                                    |
 | ----------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | `families`        | family using the app                                                                                 | `name`, `code` (e.g. `RUBULUZA-7KQ4MX2P`), `clanName?` (isiduko), `clanPraise?` (izithakazelo), `whatsappGroupUrl?`                                                                              | `by_code`                                  |
@@ -30,6 +77,11 @@ top-level file is one area of the API; the website calls a function as
 | `gatherings`      | album event                                                                                          | `title`, `kind` (wedding, umemulo, imbeleko, graduation, funeral, memorial, birthday, christmas, reunion, other), `date?`, `place?`, `story?`, `coverId?`, `peopleIds`, `familyId?` or `sample?` | `by_familyId`                              |
 | `gatheringPhotos` | photo in a gathering                                                                                 | `gatheringId`, `storageId`, `caption?`                                                                                                                                                           | `by_gatheringId`                           |
 | `settings`        | _(legacy)_ the single family's details before families existed; emptied by `migrations:intoFamilies` |                                                                                                                                                                                                  |                                            |
+
+A `?` after a field means it may be left empty (`v.optional(...)` in the
+schema); the rest must be filled in. A person needs only `firstName`,
+`lastName` and `gender`, and `gender` must be `female`, `male`, `other` or
+`unknown`: Convex refuses any other value.
 
 Dates are free text, so a bare year (`1952`) or a full date (`1952-03-14`)
 both work. Photos live in Convex file storage; tables hold their storage ids.
