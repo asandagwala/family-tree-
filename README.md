@@ -5,7 +5,7 @@ tree, profiles with photographs, a family album, birthdays, and an assistant
 that answers questions from what the family has recorded. Many families can
 use it, each with its own private tree, joined with a family code.
 
-Live at **https://imvelaphi-family-tree.vercel.app**
+Live at **https://www.imvelaphi.site**
 
 Built with Next.js 16, React 19, Tailwind CSS 4, Convex, Convex Auth, Google
 Gemini and Resend.
@@ -42,6 +42,9 @@ a Gemini key. Every setting is listed in
 [docs/operations.md](docs/operations.md#environment-variables).
 
 ## Documentation
+
+Start with [handover.md](handover.md): what has been done so far, how
+everything fits together, and what is unfinished.
 
 | Guide                                  | What's in it                                                                                                 |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |

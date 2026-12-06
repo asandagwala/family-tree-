@@ -5,10 +5,10 @@ looking after the live site.
 
 ## Deployments
 
-|                 | Website                                                                           | Backend                                                                  |
-| --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **Development** | `http://localhost:3000` (`pnpm dev`)                                              | Convex dev deployment (`elegant-pheasant-297`), used by `npx convex dev` |
-| **Live**        | https://imvelaphi-family-tree.vercel.app (Vercel project `imvelaphi-family-tree`) | Convex production deployment (`secret-parakeet-330`)                     |
+|                 | Website                                                             | Backend                                                                  |
+| --------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Development** | `http://localhost:3000` (`pnpm dev`)                                | Convex dev deployment (`elegant-pheasant-297`), used by `npx convex dev` |
+| **Live**        | https://www.imvelaphi.site (Vercel project `imvelaphi-family-tree`) | Convex production deployment (`secret-parakeet-330`)                     |
 
 The two backends have separate data and separate settings.
 
@@ -32,7 +32,7 @@ leave it out, some terminals paste the command into the value instead.
 | Name                                                 | Needed for                              | Where it comes from                                                                                                                            |
 | ---------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `AUTH_GOOGLE_CLIENT_ID`, `AUTH_GOOGLE_CLIENT_SECRET` | Google sign-in (required)               | Google Cloud Console → Credentials → OAuth client (Web application). Google shows a secret only once, when it's created.                       |
-| `SITE_URL`                                           | Email links and Google's return address | The website's address, e.g. `https://imvelaphi-family-tree.vercel.app` (defaults to `http://localhost:3000`)                                   |
+| `SITE_URL`                                           | Email links and Google's return address | The website's address, e.g. `https://www.imvelaphi.site` (defaults to `http://localhost:3000`)                                                 |
 | `RESEND_API_KEY`                                     | Sign-up and reset emails                | resend.com → API keys                                                                                                                          |
 | `RESEND_FROM`                                        | Sending to anyone                       | An address on a domain verified in Resend, e.g. `Imvelaphi <hello@mail.imvelaphi.site>`. Without it, Resend only delivers to your own address. |
 | `GEMINI_API_KEY`                                     | The assistant                           | Google AI Studio                                                                                                                               |

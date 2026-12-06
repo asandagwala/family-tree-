@@ -21,3 +21,17 @@ Convex agent skills for common tasks can be installed by running
 `npx convex ai-files install`.
 
 <!-- convex-ai-end -->
+
+## Working rules for this project (from the owner)
+
+The owner is still learning and hands work between agents and devices.
+
+- **Read `handover.md` first**, and update it whenever you change something:
+  what you did (newest first, with the date), how it works, and anything
+  unfinished.
+- **Commit regularly**, in small commits with clear messages.
+- **Never add yourself as a co-author or contributor** (no `Co-Authored-By`
+  lines) unless the owner asks.
+- **Comment the code and keep `docs/` current.** Explain why, in plain words.
+- **Keep code simple enough for a beginner to read and explain.** Prefer
+  plain, step-by-step code over clever one-liners or fancy patterns.
