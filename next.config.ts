@@ -38,10 +38,14 @@ const securityHeaders = [
 ];
 
 /**
- * The backend's HTTP address (`….convex.site`), from the client address
- * (`….convex.cloud`) of the same deployment.
+ * The backend's web address for HTTP requests. Convex gives every backend two
+ * addresses that differ only at the end:
+ *   https://secret-parakeet-330.convex.cloud  (the app talks to this one)
+ *   https://secret-parakeet-330.convex.site   (Google's sign-in returns to this one)
+ * We only know the first (NEXT_PUBLIC_CONVEX_URL), so we swap the ending.
  */
-const convexSite = process.env.NEXT_PUBLIC_CONVEX_URL?.replace(/\.convex\.cloud\/?$/, ".convex.site");
+const convexCloudUrl = process.env.NEXT_PUBLIC_CONVEX_URL ?? "";
+const convexSiteUrl = convexCloudUrl.replace(".convex.cloud", ".convex.site");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -52,14 +56,22 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   /**
-   * Google's sign-in can return here instead of to `….convex.site`, so Google
-   * shows this site's address: the request is passed on to Convex unchanged.
-   * Only used when the backend's AUTH_GOOGLE_CALLBACK_BASE_URL points here
-   * (docs/operations.md); otherwise nothing ever requests this path.
+   * After someone picks their Google account, Google sends them back to
+   * www.imvelaphi.site/oauth/google/callback (so Google's screen shows our
+   * domain). This rule quietly passes that request on to the Convex backend,
+   * which finishes the sign-in. It only matters while the backend setting
+   * AUTH_GOOGLE_CALLBACK_BASE_URL points here; see docs/operations.md.
    */
   async rewrites() {
-    if (!convexSite) return [];
-    return [{ source: "/oauth/google/callback", destination: `${convexSite}/oauth/google/callback` }];
+    // Without a backend address (e.g. a build with no settings) there is nothing to forward to.
+    if (convexSiteUrl === "") {
+      return [];
+    }
+    const forwardGoogleCallback = {
+      source: "/oauth/google/callback",
+      destination: convexSiteUrl + "/oauth/google/callback",
+    };
+    return [forwardGoogleCallback];
   },
   turbopack: {
     rules: {
