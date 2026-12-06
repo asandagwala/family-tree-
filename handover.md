@@ -187,6 +187,10 @@ Newest first.
 
 ### 6 December 2026
 
+- Wrote **learning notes** for the owner (a Claude doc, not in the repo):
+  https://claude.ai/artifact/HoGRdBbwh9kMBNNUznnN7E. They explain the app,
+  how it grew, why Convex and the other tools, the design, privacy, and a
+  glossary.
 - New **site icon** (favicon): the logo tree on a cream tile, replacing the
   default Next.js icon. Files: `app/icon.svg` (the drawing), plus
   `app/favicon.ico` and `app/apple-icon.png`, which are pictures of it made
