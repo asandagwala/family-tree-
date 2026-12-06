@@ -37,6 +37,12 @@ const securityHeaders = [
   ...(dev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
 ];
 
+/**
+ * The backend's HTTP address (`….convex.site`), from the client address
+ * (`….convex.cloud`) of the same deployment.
+ */
+const convexSite = process.env.NEXT_PUBLIC_CONVEX_URL?.replace(/\.convex\.cloud\/?$/, ".convex.site");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -44,6 +50,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  /**
+   * Google's sign-in can return here instead of to `….convex.site`, so Google
+   * shows this site's address: the request is passed on to Convex unchanged.
+   * Only used when the backend's AUTH_GOOGLE_CALLBACK_BASE_URL points here
+   * (docs/operations.md); otherwise nothing ever requests this path.
+   */
+  async rewrites() {
+    if (!convexSite) return [];
+    return [{ source: "/oauth/google/callback", destination: `${convexSite}/oauth/google/callback` }];
   },
   turbopack: {
     rules: {

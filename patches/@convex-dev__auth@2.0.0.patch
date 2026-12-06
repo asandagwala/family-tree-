@@ -1,0 +1,82 @@
+diff --git a/dist/components/google/convex.config.d.ts b/dist/components/google/convex.config.d.ts
+index c066a2fe4bf84b57d9171f7dee36a44c69aa532d..7a6fbdde2590baf799aaae9b760976d9e1d50e05 100644
+--- a/dist/components/google/convex.config.d.ts
++++ b/dist/components/google/convex.config.d.ts
+@@ -15,6 +15,7 @@
+ declare const component: import("convex/server").ComponentDefinition<any, {
+     readonly CLIENT_ID: import("convex/values").VString<string, "required">;
+     readonly CLIENT_SECRET: import("convex/values").VString<string, "required">;
++    readonly CALLBACK_BASE_URL: import("convex/values").VString<string | undefined, "optional">;
+ }>;
+ export default component;
+ //# sourceMappingURL=convex.config.d.ts.map
+\ No newline at end of file
+diff --git a/dist/components/google/convex.config.js b/dist/components/google/convex.config.js
+index 2b6645aadf46874989f149d7535327619d93573b..ea0c581ee20530f653e468d6cd24e87cbd213db2 100644
+--- a/dist/components/google/convex.config.js
++++ b/dist/components/google/convex.config.js
+@@ -18,6 +18,9 @@ const component = defineComponent("authGoogle", {
+     env: {
+         CLIENT_ID: v.string(),
+         CLIENT_SECRET: v.string(),
++        // Patched (family-tree): an optional return address, e.g. https://www.example.com/oauth/google,
++        // for an app that forwards the callback through its own domain. Unset: CONVEX_SITE_URL as before.
++        CALLBACK_BASE_URL: v.optional(v.string()),
+     },
+ });
+ export default component;
+diff --git a/dist/internal-types/components/google/convex.config.d.ts b/dist/internal-types/components/google/convex.config.d.ts
+index c066a2fe4bf84b57d9171f7dee36a44c69aa532d..7a6fbdde2590baf799aaae9b760976d9e1d50e05 100644
+--- a/dist/internal-types/components/google/convex.config.d.ts
++++ b/dist/internal-types/components/google/convex.config.d.ts
+@@ -15,6 +15,7 @@
+ declare const component: import("convex/server").ComponentDefinition<any, {
+     readonly CLIENT_ID: import("convex/values").VString<string, "required">;
+     readonly CLIENT_SECRET: import("convex/values").VString<string, "required">;
++    readonly CALLBACK_BASE_URL: import("convex/values").VString<string | undefined, "optional">;
+ }>;
+ export default component;
+ //# sourceMappingURL=convex.config.d.ts.map
+\ No newline at end of file
+diff --git a/dist/lib/oauth/dbHelpers.js b/dist/lib/oauth/dbHelpers.js
+index 61813333b2c3ebe32d8cb4db6668f1130dd5d5fb..41d1962a680c2c230c9752f131c424a768e39c9c 100644
+--- a/dist/lib/oauth/dbHelpers.js
++++ b/dist/lib/oauth/dbHelpers.js
+@@ -19,7 +19,8 @@ export async function insertAuthorizationRequest(ctx, fields) {
+     // convex/convex-backend@64c163a (July 2026); cloud always has it,
+     // self-hosted may not.
+     // TODO: remove this check when no longer needed.
+-    const siteUrl = process.env.CONVEX_SITE_URL;
++    // Patched (family-tree): CALLBACK_BASE_URL, when the component declares and sets it, wins.
++    const siteUrl = process.env.CALLBACK_BASE_URL || process.env.CONVEX_SITE_URL;
+     if (siteUrl === undefined) {
+         throw new Error("CONVEX_SITE_URL is not visible inside the oauth component. " +
+             "This requires a Convex backend with system env vars in component " +
+diff --git a/src/components/google/convex.config.ts b/src/components/google/convex.config.ts
+index 86d0cfc5be203188e494a466b62d356382423541..6f9b861190681f43461fc995db8d8aecc747e214 100644
+--- a/src/components/google/convex.config.ts
++++ b/src/components/google/convex.config.ts
+@@ -19,6 +19,9 @@ const component = defineComponent("authGoogle", {
+   env: {
+     CLIENT_ID: v.string(),
+     CLIENT_SECRET: v.string(),
++    // Patched (family-tree): an optional return address, e.g. https://www.example.com/oauth/google,
++    // for an app that forwards the callback through its own domain. Unset: CONVEX_SITE_URL as before.
++    CALLBACK_BASE_URL: v.optional(v.string()),
+   },
+ });
+ 
+diff --git a/src/lib/oauth/dbHelpers.ts b/src/lib/oauth/dbHelpers.ts
+index 8ad2ee01b8244cd0c3051edf340a2b1597a61acc..72275491f9c29d7632391a7e078739b46841f538 100644
+--- a/src/lib/oauth/dbHelpers.ts
++++ b/src/lib/oauth/dbHelpers.ts
+@@ -79,7 +79,8 @@ export async function insertAuthorizationRequest<
+   // convex/convex-backend@64c163a (July 2026); cloud always has it,
+   // self-hosted may not.
+   // TODO: remove this check when no longer needed.
+-  const siteUrl = process.env.CONVEX_SITE_URL;
++  // Patched (family-tree): CALLBACK_BASE_URL, when the component declares and sets it, wins.
++  const siteUrl = process.env.CALLBACK_BASE_URL || process.env.CONVEX_SITE_URL;
+   if (siteUrl === undefined) {
+     throw new Error(
+       "CONVEX_SITE_URL is not visible inside the oauth component. " +

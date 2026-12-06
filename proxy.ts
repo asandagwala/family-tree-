@@ -5,6 +5,7 @@ import { convexAuthNextjsProxy } from "@/lib/auth/convexAuth";
 export default convexAuthNextjsProxy();
 
 export const config = {
-  // Keep the auth routes, Next internals and static files out of the proxy.
-  matcher: ["/((?!auth/|_next/static|_next/image|favicon.ico|heritage/).*)"],
+  // Keep the auth routes, Google's return trip (forwarded to Convex), Next
+  // internals and static files out of the proxy.
+  matcher: ["/((?!auth/|oauth/|_next/static|_next/image|favicon.ico|heritage/).*)"],
 };

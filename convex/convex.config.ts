@@ -22,12 +22,21 @@ const app = defineApp({
     RESEND_API_KEY: v.optional(v.string()),
     RESEND_FROM: v.optional(v.string()),
     SITE_URL: v.optional(v.string()),
+    // Where Google sends people back after sign-in, minus "/callback", e.g.
+    // https://www.imvelaphi.site/oauth/google (the website forwards it to Convex;
+    // see next.config.ts). Unset: Google returns to <deployment>.convex.site.
+    // Needs the patch in patches/@convex-dev__auth@2.0.0.patch.
+    AUTH_GOOGLE_CALLBACK_BASE_URL: v.optional(v.string()),
   },
 });
 app.use(auth);
 app.use(authGoogle, {
   httpPrefix: "/oauth/google",
-  env: { CLIENT_ID: app.env.AUTH_GOOGLE_CLIENT_ID, CLIENT_SECRET: app.env.AUTH_GOOGLE_CLIENT_SECRET },
+  env: {
+    CLIENT_ID: app.env.AUTH_GOOGLE_CLIENT_ID,
+    CLIENT_SECRET: app.env.AUTH_GOOGLE_CLIENT_SECRET,
+    CALLBACK_BASE_URL: app.env.AUTH_GOOGLE_CALLBACK_BASE_URL,
+  },
 });
 app.use(authEmail);
 app.use(authPassword);

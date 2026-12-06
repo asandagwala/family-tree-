@@ -37,6 +37,7 @@ leave it out, some terminals paste the command into the value instead.
 | `RESEND_FROM`                                        | Sending to anyone                       | An address on a domain verified in Resend, e.g. `Imvelaphi <hello@mail.imvelaphi.site>`. Without it, Resend only delivers to your own address. |
 | `GEMINI_API_KEY`                                     | The assistant                           | Google AI Studio                                                                                                                               |
 | `GEMINI_MODEL`                                       | Optional: pin one Gemini model          | See `npx convex run assistant:availableModels`                                                                                                 |
+| `AUTH_GOOGLE_CALLBACK_BASE_URL`                      | Optional: Google returns to this site   | See "Google sign-in through the site's own address" below                                                                                      |
 
 The website itself needs only `NEXT_PUBLIC_CONVEX_URL` (set in Vercel to the
 production backend's `.convex.cloud` address; `npx convex dev` writes the dev
@@ -45,6 +46,54 @@ one into `.env.local`).
 **Google OAuth client.** Add each backend's callback as an _Authorised
 redirect URI_: `https://<deployment>.convex.site/oauth/google/callback`, for
 both `elegant-pheasant-297.eu-west-1` (dev) and `secret-parakeet-330` (live).
+
+### Google sign-in through the site's own address
+
+Out of the box Google returns people to `….convex.site`, so its account
+chooser says "to continue to secret-parakeet-330.convex.site". Convex's own
+fix (a custom domain) needs the paid plan, so the app has a free workaround:
+
+- `patches/@convex-dev__auth@2.0.0.patch` lets the Google component take an
+  optional return address, `CALLBACK_BASE_URL` (bound in
+  `convex/convex.config.ts` from `AUTH_GOOGLE_CALLBACK_BASE_URL`). pnpm applies
+  it on every install, Vercel's included.
+- `next.config.ts` forwards `/oauth/google/callback` on the website, unchanged,
+  to the backend's `….convex.site/oauth/google/callback`.
+
+While `AUTH_GOOGLE_CALLBACK_BASE_URL` is unset, nothing changes: Google returns
+to `….convex.site` exactly as before.
+
+**Switching it on (live):**
+
+1. Google Cloud → Credentials → the OAuth client → _Authorised redirect URIs_:
+   add `https://www.imvelaphi.site/oauth/google/callback`. Keep the
+   `secret-parakeet-330.convex.site` one: it is the way back.
+2. `npx convex env set AUTH_GOOGLE_CALLBACK_BASE_URL "https://www.imvelaphi.site/oauth/google" --prod`
+   (no `/callback` on the end; use `www.`, since the bare domain redirects).
+3. Sign in with Google on the live site, in a private window.
+
+To try it on the dev backend first, add
+`http://localhost:3000/oauth/google/callback` to Google, then set
+`http://localhost:3000/oauth/google` without `--prod`, and run the site with
+`pnpm build; pnpm start` (forwarding needs `NEXT_PUBLIC_CONVEX_URL` in
+`.env.local`).
+
+**Going back (if sign-in breaks):**
+
+```bash
+npx convex env remove AUTH_GOOGLE_CALLBACK_BASE_URL --prod
+```
+
+That's all: the next sign-in returns to `….convex.site` again. It takes effect
+at once, with no deploy. To remove the workaround from the code too, delete
+the patch, its `patchedDependencies` entry in `pnpm-workspace.yaml`, the
+`CALLBACK_BASE_URL` binding and env entry in `convex/convex.config.ts`, and
+the `rewrites()` in `next.config.ts`; run `pnpm install`, then deploy.
+
+**Updating `@convex-dev/auth`:** the patch is for 2.0.0 exactly. After an
+update, re-create it (`pnpm patch @convex-dev/auth@<version>`, make the same
+two changes, `pnpm patch-commit`) before deploying, or remove the setting
+first.
 
 ## Shipping a change
 

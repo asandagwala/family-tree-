@@ -3,3 +3,5 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   protobufjs: false
+patchedDependencies:
+  '@convex-dev/auth@2.0.0': patches/@convex-dev__auth@2.0.0.patch

@@ -162,13 +162,16 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@convex-dev/auth@2.0.0': 8ffe7baadac68ce1f66747aa3e7575822db6517e91cb04e912e8c443543eac7e
+
 importers:
 
   .:
     dependencies:
       '@convex-dev/auth':
         specifier: ^2.0.0
-        version: 2.0.0(@convex-dev/resend@0.2.10(convex-helpers@0.1.136(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
+        version: 2.0.0(patch_hash=8ffe7baadac68ce1f66747aa3e7575822db6517e91cb04e912e8c443543eac7e)(@convex-dev/resend@0.2.10(convex-helpers@0.1.136(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
       '@convex-dev/rate-limiter':
         specifier: 0.3.2
         version: 0.3.2(convex@1.50.0(react@19.3.0))(react@19.3.0)
@@ -2810,7 +2813,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.14
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@convex-dev/auth@2.0.0(@convex-dev/resend@0.2.10(convex-helpers@0.1.136(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)':
+  '@convex-dev/auth@2.0.0(patch_hash=8ffe7baadac68ce1f66747aa3e7575822db6517e91cb04e912e8c443543eac7e)(@convex-dev/resend@0.2.10(convex-helpers@0.1.136(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7))(convex@1.50.0(react@19.3.0))(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)':
     dependencies:
       '@convex-dev/batch-worker': 0.3.6(convex@1.50.0(react@19.3.0))(prettier@3.10.1)(react@19.3.0)(typescript@5.9.3)(zod@4.6.7)
       '@convex-dev/rate-limiter': 0.3.2(convex@1.50.0(react@19.3.0))(react@19.3.0)
